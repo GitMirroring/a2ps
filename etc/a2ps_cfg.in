@@ -138,7 +138,7 @@ Variable: del.texi2dvi texi2dvi -q -c #?V|--verbose|--quiet| 1>&2
 
 # a2ps will be called upon decompressed files.
 Variable: del.a2ps\
- a2ps #?p|-a#p|| #?V|-v2|-q| -#v -o- --stdin=$N
+ a2ps #?p|-a#p|| #?V|-v2|-q| -#v -o- --stdin='$N'
 
 # convert, part of ImageMagick, is used for many image formats
 # If you want the name of the file to be printed along with the picture,
@@ -321,14 +321,14 @@ UserOption: display -1 --prolog=color -Pdisplay
 
 # Save into a file named after the input files.
 # E.g. a2ps src/foo.c => foo.ps
-Printer: file > $N.#.
+Printer: file > '$N'.#.
 
 # Dry run.  Helpful to know the page usage etc.
 Printer: void > /dev/null
 
 # Produce PDF.
 # It is better not to output in two up, or even worse: in landscape.
-@COM_PS2PDF@Printer: pdf | cat >#f0 && #{ps2pdf} #f0 $N.pdf
+@COM_PS2PDF@Printer: pdf | cat >#f0 && #{ps2pdf} #f0 '$N'.pdf
 UserOption: pdf -1 -P pdf --prologue=color
 
 # We define the DefaultPrinter and the Unknown Printer just in case
