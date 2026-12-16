@@ -110,9 +110,9 @@ macro_meta_sequences_list_long (struct a2ps_job * job,
       obstack_1grow (user_string_stack, ch);		\
   } while (0)
 
-#define APPEND_STR(str)						\
+#define APPEND_MEM(str, n)					\
   do {								\
-    size_t len = strlen (str);					\
+    size_t len = (n);						\
     size_t nspace;						\
 								\
     nspace = (len > width) ? 0 : (width - len);			\
@@ -127,6 +127,8 @@ macro_meta_sequences_list_long (struct a2ps_job * job,
       for (; nspace; nspace--)					\
         obstack_1grow (user_string_stack, padding);		\
   } while (0)
+
+#define APPEND_STR(str) APPEND_MEM (str, strlen (str))
 
 /*
  * We can't use strtok, that would skip the empty fields
@@ -609,9 +611,7 @@ grow_user_string_obstack (struct obstack * user_string_stack,
 	  case 'd':	/* `$d' directory part of the current file */
 	    cp = strrchr (file->name, DIRECTORY_SEPARATOR);
 	    if (cp) {
-	      strncpy (buf, file->name, (size_t) (cp - file->name));
-	      buf [cp - file->name] = '\0';
-	      APPEND_STR (buf);
+	      APPEND_MEM (file->name, (size_t) (cp - file->name));
 	    } else {
 	      APPEND_CH ('.');
 	    }
@@ -718,9 +718,7 @@ grow_user_string_obstack (struct obstack * user_string_stack,
 	    /* Then, until the last dot */
 	    cp2 = strrchr (cp, '.');
 	    if (cp2) {
-	      strncpy (buf, cp, (size_t) (cp2 - cp));
-	      buf [cp2 - cp] = '\0';
-	      APPEND_STR (buf);
+	      APPEND_MEM (cp, (size_t) (cp2 - cp));
 	    } else
 	      APPEND_STR (cp);
 	    break;
