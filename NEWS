@@ -1,7 +1,19 @@
                     User visible changes in GNU a2ps.
 
 * Noteworthy changes in release ?.? (????-??-??) [?]
-
+ * Bug fixes:
+   - Fix potential buffer overflows (thanks, maxtodeath@gmail.com).
+   - Fix quoting problems (thanks, maxtodeath@gmail.com and Werner Fink).
+   - fixps now emits a document setup section when Ghostscript rewrites
+     PostScript, allowing a2ps to insert duplex settings.
+   - Restore psset(1), which is used by other packages, and is useful in
+     its own right.
+ * Build system:
+   - gettext requirement is lowered to 0.21.
+   - gawk added as a build requirement to bootstrap.conf.
+   - Avoid malloc wrappers from gnulib.
+ * Documentation:
+   - Minor punctuation fix.
 
 * Noteworthy changes in release 4.15.8 (2025-12-04) [stable]
  * Bug fixes:
