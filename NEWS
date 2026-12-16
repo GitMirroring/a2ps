@@ -1,5 +1,8 @@
                     User visible changes in GNU a2ps.
 
+* Noteworthy changes in release ?.? (????-??-??) [?]
+
+
 * Noteworthy changes in release 4.15.9 (2026-12-16) [stable]
  * Bug fixes:
    - Fix potential buffer overflows (thanks, maxtodeath@gmail.com).
