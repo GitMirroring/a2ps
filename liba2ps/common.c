@@ -47,13 +47,13 @@ a2ps_common_new (void)
 void
 a2ps_common_finalize (struct a2ps_common_s * common, const char * home)
 {
-  char buf [512];
-
   /* Add the user's home .a2ps dir to the lib path unless explicitly
    * discarded with NO_HOME_CONF */
-  if (! getenv ("NO_HOME_CONF"))
+  if (home && ! getenv ("NO_HOME_CONF"))
     {
+      char *buf = xmalloc (strlen (home) + sizeof ".a2ps" + 1);
       sprintf (buf, "%s%c.a2ps", home, DIRECTORY_SEPARATOR);
       common->path = pw_prepend_string_to_path (common->path, buf);
+      free (buf);
     }
 }
