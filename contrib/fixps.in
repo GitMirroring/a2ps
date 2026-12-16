@@ -178,7 +178,11 @@ if test $task != check; then
   	cat "$file"     ;;
       gs)
         $verbose "$program: making a full rewrite of the file ($gs)." >&2
-        $gs -q -dSAFER -dNOPAUSE -dBATCH -sDEVICE=ps2write -sOutputFile=- -c save pop -f $file ;;
+        # A nonempty PSDocOptions makes ps2write emit the DSC setup section.
+        # Keep it when the input calls setpagedevice.
+        $gs -q -dSAFER -dNOPAUSE -dBATCH -sDEVICE=ps2write -dProduceDSC=true -sOutputFile=- \
+          -c save pop '<< /PSDocOptions ( ) /LockDistillerParams true >> setdistillerparams' \
+          -f "$file" ;;
     esac
   )
 fi

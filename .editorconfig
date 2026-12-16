@@ -10,3 +10,7 @@ insert_final_newline = true
 [*.am]
 indent_style = tab
 indent_size = 8
+
+[THANKS]
+indent_style = tab
+indent_size = 8

@@ -17,4 +17,18 @@ do
   done
 done
 
+# A Ghostscript rewrite must leave a setup section for a2ps to insert
+# duplex and other page device requests (Savannah bug #68298, reported by g1).
+if test "$gs_path" != no; then
+  printf '%s\n' '%!PS' '<< /PageSize [300 400] >> setpagedevice' showpage |
+    GHOSTSCRIPT="$gs_path" "$top_builddir/contrib/fixps" -q > "$tmpdir/fixed.ps"
+  "$AWK" '
+    /^%%EndProlog$/ { prolog = NR }
+    /^%%BeginSetup$/ { begin_setup = NR }
+    /^%%EndSetup$/ { end_setup = NR }
+    /^%%Page:/ && !page { page = NR }
+    END { exit !(prolog && prolog < begin_setup && begin_setup < end_setup && end_setup < page) }
+  ' "$tmpdir/fixed.ps"
+fi
+
 exit 0
