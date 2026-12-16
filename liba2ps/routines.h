@@ -136,6 +136,10 @@ int strcnt (unsigned char * s, unsigned char c);
 char * strsub (char * dest,
                const char * string, size_t start, size_t length);
 
+/* Copy STRING, replacing each single quote by '\'', so that the copy
+   can be put between single quotes in a shell command.  Mallocs.  */
+char * shell_escape_quotes (const char * string);
+
 /* Copy the content of IN into OUT */
 void streams_copy (FILE * in, FILE * out);
 

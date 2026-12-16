@@ -105,6 +105,32 @@ strsub (char * dest, const char * string, size_t start, size_t length)
 }
 
 /*
+ * Copy STRING, replacing each single quote by '\'', so that the copy
+ * can be put between single quotes in a shell command
+ */
+char *
+shell_escape_quotes (const char * string)
+{
+  size_t len = 1;
+  const char * cp;
+  char * res, * rp;
+
+  for (cp = string; *cp; cp++)
+    len += (*cp == '\'') ? 4 : 1;
+  res = rp = xmalloc (len);
+  for (cp = string; *cp; cp++)
+    if (*cp == '\'')
+      {
+	memcpy (rp, "'\\''", 4);
+	rp += 4;
+      }
+    else
+      *rp++ = *cp;
+  *rp = '\0';
+  return res;
+}
+
+/*
  * fopen, but exits on failure
  */
 FILE *

@@ -165,9 +165,22 @@ get_delegate_command (struct delegation *contract,
 		      int evaluate)
 {
   if (evaluate)
-    return (char *) expand_user_string (job, file,
-					"delegating command",
-					contract->command);
+    {
+      /* The command is run by the shell.  The delegations quote the
+	 file name as '$f', so make sure a quote in the name cannot
+	 end the quoting.  */
+      const char *name = file->name;
+      char *quoted_name = shell_escape_quotes (name);
+      char *res;
+
+      file->name = quoted_name;
+      res = (char *) expand_user_string (job, file,
+					 "delegating command",
+					 contract->command);
+      file->name = name;
+      free (quoted_name);
+      return res;
+    }
   else
     return contract->command;
 }
