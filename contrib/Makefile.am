@@ -20,6 +20,6 @@ AM_CFLAGS = $(WARN_CFLAGS)
 
 SUBDIRS = emacs
 
-bin_SCRIPTS = card fixps lp2 pdiff
+bin_SCRIPTS = card fixps lp2 pdiff psset
 
-EXTRA_DIST = card.in fixps.in lp2.in pdiff.in
+EXTRA_DIST = card.in fixps.in lp2.in pdiff.in psset.in

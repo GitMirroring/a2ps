@@ -17,9 +17,9 @@
 #
 
 man_MANS = $(regular_mans) $(irregular_mans)
-man_aux = a2ps.x card.x fixps.x lp2.x pdiff.x
+man_aux = a2ps.x card.x fixps.x lp2.x pdiff.x psset.x
 
-regular_mans = card.1 fixps.1 lp2.1 pdiff.1
+regular_mans = card.1 fixps.1 lp2.1 pdiff.1 psset.1
 irregular_mans = a2ps.1 a2ps-lpr-wrapper.1
 
 EXTRA_DIST = $(man_MANS) $(man_aux) common.x a2ps-lpr-wrapper.1
@@ -50,3 +50,5 @@ fixps.1: fixps.x
 	name=$@ exe=$(top_builddir)/contrib/fixps; eval $(do_build)
 pdiff.1: pdiff.x
 	name=$@ exe=$(top_builddir)/contrib/pdiff; eval $(do_build)
+psset.1: psset.x
+	name=$@ exe=$(top_builddir)/contrib/psset; eval $(do_build)
