@@ -33,6 +33,7 @@ ignore_doubled_word_match_RE_ ?= ^doc/a2ps.texi:3699
 
 local-checks-to-skip = \
 	sc_bindtextdomain \
+	sc_codespell \
 	sc_GPL_version \
 	sc_indent \
 	sc_po_check \
