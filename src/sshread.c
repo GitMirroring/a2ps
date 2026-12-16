@@ -371,12 +371,26 @@ ssh_get_token (buffer_t * buffer, struct style_sheet *sheet)
   return 1;
 }
 
+/* Append the LEN bytes at SRC to the string in DST, a buffer of SIZE
+   bytes, truncating what does not fit.  */
+static void
+append_tag (char *dst, size_t size, const char *src, size_t len)
+{
+  size_t used = strlen (dst);
+
+  if (len > size - 1 - used)
+    len = size - 1 - used;
+  memcpy (dst + used, src, len);
+  dst[used + len] = '\0';
+}
+
 #define GRAB_TAG(_tag_)                                          \
-  do {                                                           \
-    strncat (_tag_,                                              \
-             buffer->content + token_start (i),                  \
-             (unsigned) (token_end (i) - token_start (i)));      \
-  } while (0)
+  append_tag (_tag_, sizeof (_tag_),                             \
+              buffer->content + token_start (i),                 \
+              (size_t) (token_end (i) - token_start (i)))
+
+#define CAT_TAG(_tag_, _str_)                                    \
+  append_tag (_tag_, sizeof (_tag_), _str_, strlen (_str_))
 
 /*
  * ssh-Pretty print a file to postscript
@@ -441,18 +455,18 @@ ssh_print_postscript (struct a2ps_job *Job,
 	if (token_dest (i)->string)
 	  {
 	    if (fface_get_flags (fface) & ff_Tag1)
-	      strcat (Job->tag1, token_dest (i)->string);
+	      CAT_TAG (Job->tag1, token_dest (i)->string);
 	    if (fface_get_flags (fface) & ff_Tag2)
-	      strcat (Job->tag2, token_dest (i)->string);
+	      CAT_TAG (Job->tag2, token_dest (i)->string);
 	    if (fface_get_flags (fface) & ff_Tag3)
-	      strcat (Job->tag3, token_dest (i)->string);
+	      CAT_TAG (Job->tag3, token_dest (i)->string);
 	    if (fface_get_flags (fface) & ff_Tag4)
-	      strcat (Job->tag4, token_dest (i)->string);
+	      CAT_TAG (Job->tag4, token_dest (i)->string);
 	    /* Grab the dynamic encodings */
 	    if (fface_get_flags (fface) & ff_Encoding)
 	      {
 		grabbing_encoding = true;
-		strcat (bufenc, token_dest (i)->string);
+		CAT_TAG (bufenc, token_dest (i)->string);
 	      }
 	  }
 	else
