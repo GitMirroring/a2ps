@@ -321,7 +321,8 @@ UserOption: display -1 --prolog=color -Pdisplay
 
 # Save into a file named after the input files.
 # E.g. a2ps src/foo.c => foo.ps
-Printer: file > '$N'.#.
+# The file is opened directly, not by the shell, so do not quote $N.
+Printer: file > $N.#.
 
 # Dry run.  Helpful to know the page usage etc.
 Printer: void > /dev/null

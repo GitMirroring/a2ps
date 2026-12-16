@@ -23,6 +23,7 @@
 
 #include "a2ps.h"
 #include "jobs.h"
+#include "fjobs.h"
 #include "printers.h"
 #include "routines.h"
 #include "xstrrpl.h"
@@ -612,10 +613,26 @@ a2ps_open_output_stream (struct a2ps_job * job)
       printer_cmd = a2ps_printers_command_get (printers,
 					       printers->flag_output_name);
 
-      /* Expand the metaseq before */
-      command = (char *) expand_user_string (job, FIRST_FILE (job),
-					     "output command",
-					     printer_cmd);
+      /* Expand the metaseq before.  Unless it is `> file', the command
+	 is run by the shell, and a2ps.cfg quotes the file name as '$N',
+	 so make sure a quote in the name cannot end the quoting.  */
+      if (*printer_cmd != '>' && job->jobs->len > 0)
+	{
+	  struct file_job *file = FIRST_FILE (job);
+	  const char *file_name = file->name;
+	  char *quoted_name = shell_escape_quotes (file_name);
+
+	  file->name = quoted_name;
+	  command = (char *) expand_user_string (job, file,
+						 "output command",
+						 printer_cmd);
+	  file->name = file_name;
+	  free (quoted_name);
+	}
+      else
+	command = (char *) expand_user_string (job, FIRST_FILE (job),
+					       "output command",
+					       printer_cmd);
       job->output_stream = stream_perl_open_backup (command,
 						    job->backup_type,
 						    &name);
